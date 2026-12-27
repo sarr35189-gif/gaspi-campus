@@ -1,11 +1,40 @@
+from pathlib import Path
+
 import streamlit as st
 
 import db
+import style
+
+ASSETS = Path(__file__).parent / "assets"
 
 st.set_page_config(page_title="Gaspi'Campus", page_icon="💡")
+style.fond()
+
+# Logo (facultatif) : assets/logo.png
+logo = ASSETS / "logo.png"
+if logo.exists():
+    st.logo(str(logo))
 
 st.title("💡 Gaspi'Campus")
 st.write("Signale un gaspillage d'énergie en 30 secondes.")
+
+# --- Comment ça marche ---
+c1, c2, c3 = st.columns(3)
+with c1.container(border=True):
+    st.markdown("### 📝\n**1. Tu signales**\n\nLieu, type de gaspillage, photo facultative.")
+with c2.container(border=True):
+    st.markdown("### 📬\n**2. On transmet**\n\nLe gestionnaire du bâtiment reçoit un récapitulatif.")
+with c3.container(border=True):
+    st.markdown("### ✅\n**3. Il agit**\n\nLe problème est corrigé, l'énergie est économisée.")
+
+# --- Compteurs ---
+df = db.lister_signalements()
+if not df.empty:
+    a, b = st.columns(2)
+    a.metric("Signalements reçus", len(df))
+    b.metric("Gaspillages résolus", int((df["statut"] == "Résolu").sum()))
+
+st.subheader("Faire un signalement")
 
 with st.form("signalement", clear_on_submit=True):
     type_ = st.selectbox("Type de gaspillage", db.TYPES)
@@ -40,3 +69,5 @@ with st.expander("Données personnelles"):
         "éventuelle sont conservés, pour la durée du projet pilote, "
         "et uniquement pour traiter les gaspillages signalés."
     )
+
+st.caption("Photo de fond : [Fabian Wiktor], Pexels")
