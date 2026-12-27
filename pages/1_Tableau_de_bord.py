@@ -3,9 +3,11 @@ import plotly.express as px
 import streamlit as st
 
 import db
+import style
 import impact
 
 st.set_page_config(page_title="Tableau de bord", page_icon="📊")
+style.fond()
 st.title("📊 Tableau de bord")
 
 df = db.lister_signalements()
