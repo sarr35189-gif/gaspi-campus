@@ -4,9 +4,11 @@ from pathlib import Path
 import streamlit as st
 
 import db
+import style
 import recap
 
 st.set_page_config(page_title="Espace gestionnaire", page_icon="🔧")
+style.fond()
 st.title("🔧 Espace gestionnaire")
 
 try:
