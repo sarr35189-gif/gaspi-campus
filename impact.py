@@ -15,12 +15,12 @@ import pandas as pd
 
 # Facteurs d'émission (kg CO2e par kWh) - À VÉRIFIER dans la Base Empreinte
 FACTEURS = {
-    "électricité": 0.052,  # électricité France, ordre de grandeur
-    "gaz": 0.227,          # chauffage au gaz, ordre de grandeur
+    "électricité": 0.052,  # ADEME Base Empreinte, mix moyen France continentale 2024
+    "gaz": 0.215,          # ADEME Base Empreinte, gaz naturel mix moyen 2022 (kWh PCS)
 }
 
 # Production annuelle d'un panneau solaire (kWh/an) - À VÉRIFIER
-KWH_PAR_PANNEAU_AN = 500
+KWH_PAR_PANNEAU_AN = 600
 
 # Les 3 scénarios de durée
 SCENARIOS = ["prudent", "probable", "haut"]
@@ -44,9 +44,9 @@ HYPOTHESES = {
         "hypothese": "Estimation prudente : environ 1,5 kW",
     },
     "Projecteur ou écran en marche": {
-        "puissance_kw": 0.3, "energie": "électricité",
+        "puissance_kw": 0.25, "energie": "électricité",
         "duree_h": {"prudent": 1.0, "probable": 3.0, "haut": 5.0},
-        "hypothese": "Vidéoprojecteur (environ 300 W)",
+        "hypothese": "Vidéoprojecteur (environ 250 W)",
     },
 }
 
